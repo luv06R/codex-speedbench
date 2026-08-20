@@ -1,0 +1,19 @@
+{
+  "name": "custom-smoke",
+  "description": "Example custom suite.",
+  "tasks": [
+    {
+      "id": "ok",
+      "name": "Exact OK",
+      "prompt": "Do not use tools. Reply with exactly OK and no other text.",
+      "validation": {
+        "min_chars": 2,
+        "max_chars": 3,
+        "exact": "OK"
+      },
+      "tags": [
+        "latency"
+      ]
+    }
+  ]
+}

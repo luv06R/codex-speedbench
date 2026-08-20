@@ -1,0 +1,6 @@
+# Merge this into ~/.codex/config.toml for a separate diagnostic run.
+# Prompt text remains redacted, but telemetry can still include tool/result metadata.
+[otel]
+environment = "codex-speedbench-diagnostic"
+log_user_prompt = false
+exporter = { otlp-http = { endpoint = "http://127.0.0.1:4318/v1/logs", protocol = "binary" } }

@@ -1,0 +1,56 @@
+{
+  "name": "balanced",
+  "description": "Mixed short answer, controlled prose, and code generation for latency plus practical agent responsiveness.",
+  "tasks": [
+    {
+      "id": "pong",
+      "name": "Minimal exact reply",
+      "prompt": "Do not use tools. Reply with exactly PONG and no other text.",
+      "validation": {
+        "min_chars": 4,
+        "max_chars": 6,
+        "exact": "PONG"
+      },
+      "tags": [
+        "latency",
+        "short"
+      ]
+    },
+    {
+      "id": "prose-300",
+      "name": "Controlled explanatory prose",
+      "prompt": "Do not use tools. Explain how a hash table handles collisions in 280 to 320 words. Use plain paragraphs, no heading, no bullets, and no code.",
+      "validation": {
+        "min_chars": 1200,
+        "max_chars": 2600,
+        "word_count": {
+          "min": 280,
+          "max": 320
+        }
+      },
+      "tags": [
+        "throughput",
+        "prose"
+      ]
+    },
+    {
+      "id": "python-module",
+      "name": "Medium code generation",
+      "prompt": "Do not use tools. Return only a self-contained Python 3.11 module implementing a generic TTL cache with get, set, delete, clear, length, lazy expiry, type hints, docstrings, and a short unittest.TestCase. Use only the standard library. Produce 90 to 140 nonblank lines.",
+      "validation": {
+        "min_chars": 2400,
+        "max_chars": 9000,
+        "regex": "class .*Cache",
+        "nonblank_lines": {
+          "min": 90,
+          "max": 140
+        },
+        "python_syntax": true
+      },
+      "tags": [
+        "throughput",
+        "code"
+      ]
+    }
+  ]
+}

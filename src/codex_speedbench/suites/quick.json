@@ -1,0 +1,39 @@
+{
+  "name": "quick",
+  "description": "Low-cost smoke suite covering first-text latency and sustained deterministic output.",
+  "tasks": [
+    {
+      "id": "pong",
+      "name": "Minimal exact reply",
+      "prompt": "Do not use tools. Reply with exactly PONG and no other text.",
+      "validation": {
+        "min_chars": 4,
+        "max_chars": 6,
+        "exact": "PONG"
+      },
+      "tags": [
+        "latency",
+        "short"
+      ]
+    },
+    {
+      "id": "sequence-150",
+      "name": "Sustained deterministic text",
+      "prompt": "Do not use tools. Output the integers 1 through 150 in ascending order, separated by one ASCII space, and output nothing else.",
+      "validation": {
+        "min_chars": 480,
+        "max_chars": 700,
+        "regex": "^1 2 3 4 5 .* 148 149 150$",
+        "integer_sequence": {
+          "start": 1,
+          "end": 150,
+          "separator": " "
+        }
+      },
+      "tags": [
+        "throughput",
+        "deterministic"
+      ]
+    }
+  ]
+}
